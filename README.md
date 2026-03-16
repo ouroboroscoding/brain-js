@@ -17,7 +17,8 @@ foo@bar:~$ npm install @ouroboros/brain
 
 ## RESTlike Documentation
 If you're here to connect to a backend using [brain2_oc](https://pypi.org/project/brain2_oc/)
-and you're already familiar with how to connect to [body_oc](https://pypi.org/project/body_oc/), services in JS/TS projects, then you're probably just looking for the request
+and you're already familiar with how to connect to [body_oc](https://pypi.org/project/body_oc/),
+services in JS/TS projects, then you're probably just looking for the request
 docs. See the [full documentation](https://github.com/ouroboroscoding/brain2/blob/main/rest.md)
 on the individual RESTlike requests in brain and what they return.
 
