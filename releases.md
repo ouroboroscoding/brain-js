@@ -1,5 +1,8 @@
 # @ouroboros/brain releases
 
+## 2.4.0
+- Updated `@ouroboros/body` to latest, a breaking change.
+
 ## 2.3.1
 - Updated `@ouroboros/body` to latest.
 

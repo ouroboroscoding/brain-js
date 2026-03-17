@@ -17,7 +17,8 @@ foo@bar:~$ npm install @ouroboros/brain
 
 ## RESTlike Documentation
 If you're here to connect to a backend using [brain2_oc](https://pypi.org/project/brain2_oc/)
-and you're already familiar with how to connect to [body_oc](https://pypi.org/project/body_oc/), services in JS/TS projects, then you're probably just looking for the request
+and you're already familiar with how to connect to [body_oc](https://pypi.org/project/body_oc/),
+services in JS/TS projects, then you're probably just looking for the request
 docs. See the [full documentation](https://github.com/ouroboroscoding/brain2/blob/main/rest.md)
 on the individual RESTlike requests in brain and what they return.
 
@@ -50,11 +51,23 @@ brain.create('signin', {
   email: 'me@mydomain.com',
   passwd: '********',
   portal: 'my_app'
-}).then(data => {
+}).then(res => {
+
+  // If we failed
+  if(res.error) {
+    if(error.code === errors.SIGNIN_FAILED) {
+      // notify failed signin
+    } else if(error.code === errors.BAD_PORTAL) {
+      // notify no access to portal
+    } else {
+      // notify.... uh oh
+    }
+    return;
+  }
 
   // Did we get something back?
-  if(data) {
-    
+  if(res.data) {
+
     // Store session so we can use it on a reload
     localStorage.setItem('session', data.session);
 
@@ -64,15 +77,7 @@ brain.create('signin', {
     // Get user
     brain.read('user').then(storeUser, handleError);
   }
-}, error => {
-  if(error.code === errors.SIGNIN_FAILED) {
-    // notify failed signin
-  } else if(error.code === errors.BAD_PORTAL) {
-    // notify no access to portal
-  } else {
-    // notify.... uh oh
-  }
-})
+});
 ```
 
 ## Errors
@@ -108,7 +113,7 @@ They can be accessed through `RIGHTS` from `@ouroboros/brain`.
 ```javascript
 import { RIGHTS } from '@ouroboros/brain';
 console.log(RIGHTS.CREATE) // prints 1
-console.log(RIGHTS.READ | RIGHTS.UPDATE) // prints 6 
+console.log(RIGHTS.READ | RIGHTS.UPDATE) // prints 6
 console.log(RIGHTS.ALL) // prints 15
 ```
 
