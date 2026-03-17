@@ -1,6 +1,6 @@
 {
 	"name": "@ouroboros/brain",
-	"version": "2.3.1",
+	"version": "2.4.0",
 	"description": "Package to handle the brain service.",
 	"main": "lib/index.js",
 	"types": "lib/index.d.ts",
